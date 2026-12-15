@@ -1,9 +1,17 @@
-﻿<Application x:Class="AirportSemofor.Core.App"
+﻿<Application x:Class="AirportSemofor.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:local="clr-namespace:AirportSemofor.Core"
              StartupUri="MainWindow.xaml">
     <Application.Resources>
-         
+        <!-- Подключаем встроенный 8-битный шрифт из папки Fonts как ресурс -->
+        <FontFamily x:Key="PixelFont">pack://application:,,,/Fonts/#Press Start 2P</FontFamily>
+
+        <!-- Делаем его шрифтом по умолчанию для всех текстовых элементов -->
+        <Style TargetType="{x:Type Control}">
+            <Setter Property="FontFamily" Value="{StaticResource PixelFont}"/>
+        </Style>
+        <Style TargetType="{x:Type TextBlock}">
+            <Setter Property="FontFamily" Value="{StaticResource PixelFont}"/>
+        </Style>
     </Application.Resources>
 </Application>
